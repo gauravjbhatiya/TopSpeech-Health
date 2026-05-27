@@ -1,0 +1,15 @@
+@layer utilities {
+  [data-transition="all"] {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: var(--motion-duration-normal, 250ms);
+    transition-timing-function: var(--motion-ease-standard, cubic-bezier(0.4, 0, 0.2, 1));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-transition="all"],
+    [data-transition="all"] * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
